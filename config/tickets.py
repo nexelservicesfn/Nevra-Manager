@@ -47,9 +47,7 @@ DEFAULT_TICKET_TYPES: Dict[str, Any] = {
         "label": "🏠 Ticket Base",
         "description": "Base or area related issues.",
     },
-    "zorp": {
-        "label": "🌀 Ticket Zorp",
-        "description": "Report a Zorp or decayed-base issue.",
+        
     },
     "player_report": {
         "label": "🚨 Player Report",
