@@ -236,7 +236,7 @@ class RoleButtons(commands.Cog):
 
     def build_panel_embed(self, guild: discord.Guild, buttons: List[Dict[str, Any]]) -> discord.Embed:
         embed = discord.Embed(
-            title="Ascend - Server Roles",
+            title="Nevra - Server Roles",
             description="Pick any server roles you want. Click a button again to remove that role.",
             color=EMBED_COLOR,
         )
@@ -257,7 +257,7 @@ class RoleButtons(commands.Cog):
             lines = ["No buttons configured yet. Use `/roles setbutton` to add them."]
 
         embed.add_field(name="Available", value="\n".join(lines), inline=False)
-        embed.set_footer(text="Ascend Rce")  # FIX: set_footer requires text= keyword argument
+        embed.set_footer(text="Nevra 3X")  # FIX: set_footer requires text= keyword argument
         return embed
 
     async def post_or_update_panel(self, guild: discord.Guild) -> Optional[discord.Message]:
