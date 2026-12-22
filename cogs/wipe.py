@@ -20,12 +20,12 @@ import os
 # ─── Data helpers ──────────────────────────────────────────────────────────────
 
 DATA_FILE = os.path.join(os.path.dirname(__file__), "wipe_data.json")
-TWIX_IMAGE = os.path.join(os.path.dirname(__file__), "7021A563-14F9-4AD3-A07F-D5BCA730D7C7.gif")
+TWIX_IMAGE = os.path.join(os.path.dirname(__file__), "IMG_7531")
 
 DEFAULT_DATA = {
     "next_wipe": None,
     "last_wipe": None,
-    "server_info": "Ascend",
+    "server_info": "Nevra 3X",
     "reminder": "❤️ favourite the server before wipe!",
 }
 
@@ -49,18 +49,18 @@ def build_wipe_embed(data: dict, has_image: bool) -> discord.Embed:
     next_wipe: int | None = data.get("next_wipe")
     last_wipe: int | None = data.get("last_wipe")
 
-    embed = discord.Embed(title="🗓️ Ascend Wipe Schedule", color=0xCC5500)
+    embed = discord.Embed(title="🗓️ Nevra Wipe Schedule", color=0xCC5500)
 
     # ── Next wipe field ────────────────────────────────────────────────────────
     if next_wipe and next_wipe > now_ts:
         embed.add_field(
-            name="🔵 Ascend",
+            name="🔵 Nevra",
             value=f"<t:{next_wipe}:F>\n<t:{next_wipe}:R>",
             inline=False,
         )
     else:
         embed.add_field(
-            name="🔵 Ascend",
+            name="🔵 Nevra",
             value="No upcoming wipe scheduled.\nAn admin can set one with `/setwipe`.",
             inline=False,
         )
@@ -237,7 +237,7 @@ class Wipe(commands.Cog):
                     f"{hour}:{minute:02d} {period} {tz}**\n\n"
                     "That time has already passed. Please set a **future** date and time."
                 ),
-                color=0x8F00FF,
+                color=0xFAF9F6,
             )
             await interaction.response.send_message(embed=embed, ephemeral=True)
             return
@@ -260,7 +260,7 @@ class Wipe(commands.Cog):
                 f"<t:{ts}:R>\n\n"
                 f"*{day} {month_name} {year} · {hour}:{minute:02d} {period} · {tz}*"
             ),
-            color=0x0000ff,
+            color=0xFAF9F6,
         )
         await interaction.response.send_message(embed=embed, ephemeral=True)
 
