@@ -37,16 +37,6 @@ TICKET_TYPES: dict[str, dict[str, Any]] = {
             ("What is the issue with your base?", "paragraph", 700),
         ],
     },
-    "zorp": {
-        "label": "Ticket Zorp",
-        "description": "Report a Zorp or decayed-base issue.",
-        "emoji": "🌀",
-        "questions": [
-            ("What grid is it located at?", "short", 100),
-            ("Any proof? (clips, screenshots, or links)", "paragraph", 1000),
-            ("What is the issue?", "paragraph", 700),
-        ],
-    },
     "shop": {
         "label": "Ticket Shop",
         "description": "Store or purchase questions.",
