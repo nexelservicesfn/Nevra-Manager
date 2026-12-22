@@ -14,7 +14,7 @@ from config.branding import EMBED_COLOR, FOOTER_TEXT
 from utils.transcripts import create_html_transcript
 
 DM_TIMEOUT_SECONDS = 5 * 60
-TICKET_CATEGORY_NAME = "Ascend Tickets"
+TICKET_CATEGORY_NAME = "Nevra Tickets"
 
 
 TICKET_TYPES: dict[str, dict[str, Any]] = {
