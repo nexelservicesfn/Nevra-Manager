@@ -4,7 +4,7 @@ import os
 
 def _parse_color(val: str | None) -> int:
     if not val:
-        return 0xCC5500
+        return 0xFAF9F6
     s = val.strip()
     if s.startswith("#"):
         s = s[1:]
@@ -16,9 +16,9 @@ def _parse_color(val: str | None) -> int:
         try:
             return int(val)
         except Exception:
-            return 0xCC5500
+            return 0xFAF9F6
 
 
-BRAND_NAME = os.getenv("BRAND_NAME", "Ascend Rce")
+BRAND_NAME = os.getenv("BRAND_NAME", "Nevra 3X")
 EMBED_COLOR = _parse_color(os.getenv("EMBED_COLOR", None))
-FOOTER_TEXT = os.getenv("FOOTER_TEXT", "Ascend Rce")
+FOOTER_TEXT = os.getenv("FOOTER_TEXT", "Nevra 3X")
