@@ -55,18 +55,20 @@ class NYXBot(commands.Bot):
                     log.exception("Failed to load %s", ext)
 
         try:
-            # Sync globally, then mirror key commands into the main guild for
-            # immediate availability there.
+            # Register commands globally only. Older versions mirrored some
+            # global commands into the main guild, which made Discord show
+            # duplicate entries. Clear those stale guild-scoped copies.
             global_synced = await self.tree.sync()
             log.info("Synced %d global commands", len(global_synced))
             if GUILD_ID:
                 guild = discord.Object(id=int(GUILD_ID))
-                for command_name in ("setup", "ticket", "bounty"):
-                    command = self.tree.get_command(command_name)
-                    if command is not None:
-                        self.tree.add_command(command, guild=guild)
+                self.tree.clear_commands(guild=guild)
                 guild_synced = await self.tree.sync(guild=guild)
-                log.info("Synced %d guild commands to %s", len(guild_synced), GUILD_ID)
+                log.info(
+                    "Cleared %d stale guild-scoped commands from %s",
+                    len(guild_synced),
+                    GUILD_ID,
+                )
         except Exception:
             log.exception("Failed to sync commands")
 
@@ -121,18 +123,19 @@ async def sync_cmd(interaction: discord.Interaction):
         return
 
     await interaction.response.defer(ephemeral=True)
+    global_synced = await bot.tree.sync()
+    removed = 0
     if GUILD_ID:
         guild = discord.Object(id=int(GUILD_ID))
-        global_synced = await bot.tree.sync()
-        guild_synced = await bot.tree.sync(guild=guild)
-        await interaction.followup.send(
-            f"Synced {len(global_synced)} global and {len(guild_synced)} guild commands.", ephemeral=True
-        )
-    else:
-        synced = await bot.tree.sync()
-        await interaction.followup.send(
-            f"Synced {len(synced)} global commands.", ephemeral=True
-        )
+        stale = self_tree = bot.tree.get_commands(guild=guild)
+        removed = len(stale)
+        bot.tree.clear_commands(guild=guild)
+        await bot.tree.sync(guild=guild)
+    await interaction.followup.send(
+        f"Synced {len(global_synced)} global commands and cleared {removed} old guild-specific commands. "
+        "Global command updates may take a little while to appear.",
+        ephemeral=True,
+    )
 
 
 @bot.command(name="sync", hidden=True)
@@ -145,14 +148,18 @@ async def sync_prefix(ctx: commands.Context, guild_id: int | None = None):
 
     async with ctx.typing():
         try:
-            if guild_id:
-                guild = discord.Object(id=guild_id)
-                global_synced = await bot.tree.sync()
-                guild_synced = await bot.tree.sync(guild=guild)
-                await ctx.send(f"✅ Synced **{len(global_synced)}** global and **{len(guild_synced)}** guild commands.")
-            else:
-                synced = await bot.tree.sync()
-                await ctx.send(f"✅ Synced **{len(synced)}** global commands.")
+            synced = await bot.tree.sync()
+            target_guild_id = guild_id or (int(GUILD_ID) if GUILD_ID else None)
+            removed = 0
+            if target_guild_id:
+                guild = discord.Object(id=target_guild_id)
+                removed = len(bot.tree.get_commands(guild=guild))
+                bot.tree.clear_commands(guild=guild)
+                await bot.tree.sync(guild=guild)
+            await ctx.send(
+                f"✅ Synced **{len(synced)}** global commands and cleared **{removed}** "
+                "old guild-specific commands. Global updates may take a little while."
+            )
         except Exception as e:
             await ctx.send(f"❌ Sync failed: {e}")
 
